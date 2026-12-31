@@ -130,7 +130,7 @@ class WktLongitude {
       return std::numeric_limits<double>::quiet_NaN();
     }
     if (info.value().getWktType().type() !=
-        static_cast<uint8_t>(WKTType::POINT)) {
+        static_cast<uint8_t>(::util::geo::WKTType::POINT)) {
       return std::numeric_limits<double>::quiet_NaN();
     }
     GeoPoint point = info.value().getCentroid().centroid();
@@ -147,7 +147,7 @@ class WktLatitude {
       return std::numeric_limits<double>::quiet_NaN();
     }
     if (info.value().getWktType().type() !=
-        static_cast<uint8_t>(WKTType::POINT)) {
+        static_cast<uint8_t>(::util::geo::WKTType::POINT)) {
       return std::numeric_limits<double>::quiet_NaN();
     }
     GeoPoint point = info.value().getCentroid().centroid();
