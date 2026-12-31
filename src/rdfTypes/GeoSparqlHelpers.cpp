@@ -161,12 +161,22 @@ std::optional<double> wktDistLibSpatialJoinImpl(const GeoPointOrWkt& a,
 }
 
 // _____________________________________________________________________________
-double getLongitude(const std::optional<GeoPointOrWkt>& point) {
+double getLongitude(const GeometryInfo& info) {
+  if (info.getWktType().type() !=
+      static_cast<uint8_t>(::util::geo::WKTType::POINT)) {
+    return std::numeric_limits<double>::quiet_NaN();
+  }
+  GeoPoint point = info.getCentroid().centroid();
   return longitudeFromGeoPointOrWkt(point);
 }
 
 // _____________________________________________________________________________
-double getLatitude(const std::optional<GeoPointOrWkt>& point) {
+double getLatitude(const GeometryInfo& info) {
+  if (info.getWktType().type() !=
+      static_cast<uint8_t>(::util::geo::WKTType::POINT)) {
+    return std::numeric_limits<double>::quiet_NaN();
+  }
+  GeoPoint point = info.getCentroid().centroid();
   return latitudeFromGeoPointOrWkt(point);
 }
 
