@@ -141,7 +141,7 @@ class WktLatitude {
     if (!info.has_value()) {
       return std::numeric_limits<double>::quiet_NaN();
     }
-    return ad_utility::detail::getLatitude(point);
+    return ad_utility::detail::getLatitude(info.value());
   }
 };
 
