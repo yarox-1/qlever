@@ -129,11 +129,11 @@ class WktLongitude {
     if (!info.has_value()) {
       return std::numeric_limits<double>::quiet_NaN();
     }
-    WKTType wktType{info.getWktType().type()};
+    WKTType wktType{info.value().getWktType().type()};
     if (wktType != WKTType::POINT) {
       return std::numeric_limits<double>::quiet_NaN();
     }
-    GeoPoint point = getCentroid().centroid();
+    GeoPoint point = info.value().getCentroid().centroid();
     return ad_utility::detail::getLongitude(point);
   }
 };
@@ -146,11 +146,11 @@ class WktLatitude {
     if (!info.has_value()) {
       return std::numeric_limits<double>::quiet_NaN();
     }
-    WKTType wktType{info.getWktType().type()};
+    WKTType wktType{info.value().getWktType().type()};
     if (wktType != WKTType::POINT) {
       return std::numeric_limits<double>::quiet_NaN();
     }
-    GeoPoint point = getCentroid().centroid();
+    GeoPoint point = info.value().getCentroid().centroid();
     return ad_utility::detail::getLatitude(point);
   }
 };
