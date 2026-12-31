@@ -125,7 +125,15 @@ double getLatitude(const std::optional<GeoPointOrWkt>& point);
 // supported CRS, and NaN for everything else.
 class WktLongitude {
  public:
-  double operator()(const std::optional<GeoPointOrWkt>& point) const {
+  double operator()(const std::optional<GeometryInfo>& info) const {
+    if (!info.has_value()) {
+      return std::numeric_limits<double>::quiet_NaN();
+    }
+    WKTType wktType{info.getWktType().type()};
+    if (wktType != WKTType::POINT) {
+      return std::numeric_limits<double>::quiet_NaN();
+    }
+    GeoPoint point = getCentroid().centroid();
     return ad_utility::detail::getLongitude(point);
   }
 };
@@ -134,7 +142,15 @@ class WktLongitude {
 // supported CRS, and NaN for everything else.
 class WktLatitude {
  public:
-  double operator()(const std::optional<GeoPointOrWkt>& point) const {
+  double operator()(const std::optional<GeometryInfo>& info) const {
+    if (!info.has_value()) {
+      return std::numeric_limits<double>::quiet_NaN();
+    }
+    WKTType wktType{info.getWktType().type()};
+    if (wktType != WKTType::POINT) {
+      return std::numeric_limits<double>::quiet_NaN();
+    }
+    GeoPoint point = getCentroid().centroid();
     return ad_utility::detail::getLatitude(point);
   }
 };

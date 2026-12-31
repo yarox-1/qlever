@@ -21,6 +21,13 @@
 namespace sparqlExpression {
 namespace detail {
 
+NARY_EXPRESSION(LongitudeExpression, 1,
+                FV<NumericIdWrapper<ad_utility::WktLongitude, true>,
+                   GeometryInfoValueGetter<ad_utility::GeometryInfo>>);
+NARY_EXPRESSION(LatitudeExpression, 1,
+                FV<NumericIdWrapper<ad_utility::WktLatitude, true>,
+                   GeometryInfoValueGetter<ad_utility::GeometryInfo>>);
+
 NARY_EXPRESSION(CentroidExpression, 1,
                 FV<ad_utility::WktCentroid,
                    GeometryInfoValueGetter<
