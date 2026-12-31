@@ -116,8 +116,8 @@ std::optional<double> wktDistLibSpatialJoinImpl(const GeoPointOrWkt& a,
 // Return the longitude or latitude (in CRS84) of a `GeoPoint` or of a WKT
 // literal that is a `POINT` in a supported CRS, and NaN otherwise. Defined in
 // the `.cpp` file, so that this header need not include the WKT parser.
-double getLongitude(const std::optional<GeoPointOrWkt>& point);
-double getLatitude(const std::optional<GeoPointOrWkt>& point);
+double getLongitude(const GeometryInfo& info);
+double getLatitude(const GeometryInfo& info);
 
 }  // namespace detail
 
